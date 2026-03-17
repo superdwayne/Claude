@@ -1,0 +1,18 @@
+# Podfile for HeyClaudeApp
+# iOS voice assistant with Picovoice wake word detection
+
+platform :ios, '16.0'
+use_frameworks!
+
+target 'HeyClaudeApp' do
+  # Picovoice Porcupine for wake word detection (v4.x to match trained model)
+  pod 'Porcupine-iOS', '~> 4.0'
+end
+
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '16.0'
+    end
+  end
+end
